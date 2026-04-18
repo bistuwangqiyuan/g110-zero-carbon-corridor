@@ -31,7 +31,7 @@ npm run build
 
 ## 图片说明
 
-- `web/public/images/*.jpg`：Lorem Picsum 固定 ID 下载的氛围摄影，**非项目现场**；清单见站内 [/media-credits/](/media-credits/) 与 `web/public/images/ATTRIBUTION.md`。
+- `web/public/images/*.jpg`：Lorem Picsum 固定 ID 下载的氛围摄影，**非项目现场**；清单见站内 `/media-credits/` 页面与 `web/public/images/ATTRIBUTION.md`。
 - `web/public/images/illus-*.svg`：本站自绘工程示意矢量图。
 
 ## 许可
