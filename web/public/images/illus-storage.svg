@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" fill="none">
+  <rect width="800" height="320" fill="#070C12"/>
+  <rect x="120" y="80" width="560" height="120" rx="12" fill="#102942" stroke="#8E5BD8" stroke-opacity="0.45"/>
+  <rect x="150" y="110" width="70" height="60" rx="4" fill="#8E5BD8" fill-opacity="0.35" stroke="#8E5BD8" stroke-opacity="0.6"/>
+  <rect x="240" y="110" width="70" height="60" rx="4" fill="#8E5BD8" fill-opacity="0.25" stroke="#8E5BD8" stroke-opacity="0.5"/>
+  <rect x="330" y="110" width="70" height="60" rx="4" fill="#8E5BD8" fill-opacity="0.35" stroke="#8E5BD8" stroke-opacity="0.6"/>
+  <rect x="420" y="110" width="70" height="60" rx="4" fill="#8E5BD8" fill-opacity="0.25" stroke="#8E5BD8" stroke-opacity="0.5"/>
+  <rect x="510" y="110" width="70" height="60" rx="4" fill="#8E5BD8" fill-opacity="0.35" stroke="#8E5BD8" stroke-opacity="0.6"/>
+  <path d="M120 200h560" stroke="#F5C342" stroke-opacity="0.2" stroke-dasharray="8 6"/>
+  <circle cx="400" cy="248" r="6" fill="#28C172" opacity="0.8"/>
+  <text x="330" y="255" fill="#A0B2C6" font-family="ui-monospace, monospace" font-size="12">Grid-forming � PCS � BMS</text>
+  <text x="40" y="300" fill="#506478" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.2em">18 MW / 36 MWh � G��� � :</text>
+</svg>

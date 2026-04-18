@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070C12"/>
+      <stop offset="100%" stop-color="#102942"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="80" y="220" fill="#F5C342" font-family="system-ui,sans-serif" font-size="48" font-weight="600">G110</text>
+  <text x="200" y="220" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="48" font-weight="500">Zero-Carbon Corridor</text>
+  <text x="80" y="290" fill="#A0B2C6" font-family="system-ui,sans-serif" font-size="22">198 MW · Official site</text>
+</svg>

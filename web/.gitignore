@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.DS_Store
+.env*
+!.env.example
+*.log
+.vscode
+.idea
+.netlify
+*.tsbuildinfo

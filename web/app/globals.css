@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --color-bg: #070C12;
+  --color-surface: #0B1B2B;
+  --color-surface-2: #102942;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-fg: #E6EDF3;
+  --color-fg-muted: #A0B2C6;
+  --max-content: 1280px;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Selection */
+::selection {
+  background: rgba(245, 195, 66, 0.35);
+  color: #fff;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #F5C342;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Scrollbar */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070C12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2C4A6E;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3B6594;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
+  }
+  .container-default {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .section-tight {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-white/10 bg-corridor-night/70 backdrop-blur-sm;
+  }
+  .surface-raised {
+    @apply rounded-2xl border border-white/10 bg-gradient-to-br from-corridor-night to-corridor-deep shadow-elevate;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.2em] uppercase text-solar-gold/90;
+  }
+
+  .heading-display {
+    @apply font-display font-medium tracking-tight text-white;
+  }
+
+  .gold-underline {
+    @apply relative inline-block after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-12 after:bg-solar-gold;
+  }
+
+  .data-source {
+    @apply text-[11px] font-mono text-ink-300/80;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .corridor-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(245, 195, 66, 0.6),
+      rgba(79, 179, 204, 0.6),
+      transparent
+    );
+  }
+}
+
+/* Recharts dark theme overrides */
+.recharts-cartesian-axis-tick-value,
+.recharts-text {
+  fill: #A0B2C6 !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 11px !important;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.06) !important;
+}
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+.recharts-default-tooltip {
+  background: #0B1B2B !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  font-family: 'Noto Sans SC', sans-serif !important;
+}

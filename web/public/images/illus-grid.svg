@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" fill="none">
+  <rect width="800" height="320" fill="#070C12"/>
+  <rect x="520" y="60" width="200" height="140" rx="8" fill="#102942" stroke="#4FB3CC" stroke-opacity="0.4"/>
+  <text x="560" y="110" fill="#4FB3CC" font-family="ui-monospace, monospace" font-size="14">110 kV</text>
+  <text x="560" y="140" fill="#A0B2C6" font-family="ui-monospace, monospace" font-size="11">�2 G�</text>
+  <path d="M120 180h320" stroke="#B5BFC8" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M120 180l80-60 80 60 80-45 80 45" stroke="#F5C342" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <circle cx="120" cy="180" r="8" fill="#28C172" fill-opacity="0.6"/>
+  <circle cx="280" cy="180" r="8" fill="#28C172" fill-opacity="0.5"/>
+  <circle cx="440" cy="180" r="8" fill="#28C172" fill-opacity="0.55"/>
+  <text x="40" y="280" fill="#506478" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.2em">�5 � G� � vQ � :</text>
+</svg>
