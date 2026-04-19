@@ -29,7 +29,7 @@ export function Header() {
       )}
     >
       <div className="container-default flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="返回首页">
+        <Link href="/overview/" aria-label="返回项目门户">
           <LogoLockup size={32} />
         </Link>
 

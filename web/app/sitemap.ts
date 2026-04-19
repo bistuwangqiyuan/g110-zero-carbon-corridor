@@ -6,6 +6,7 @@ const base = project.meta.url.replace(/\/$/, '');
 
 const routes = [
   '',
+  '/overview',
   '/about',
   '/corridor',
   '/scheme',

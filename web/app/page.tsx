@@ -1,337 +1,431 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Download } from 'lucide-react';
-import { HeroCorridor } from '@/components/sections/hero-corridor';
-import { EnergyImageMosaic } from '@/components/sections/energy-image-mosaic';
-import { PositioningGrid } from '@/components/sections/positioning-grid';
-import { SubsystemGrid } from '@/components/sections/subsystem-grid';
-import { Section } from '@/components/common/section';
-import { Stat } from '@/components/common/stat';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { CountUp } from '@/components/common/count-up';
+import { ArrowRight, Cloud, Gauge, Leaf, ShieldCheck } from 'lucide-react';
+import { Logo } from '@/components/icons/logo';
+import { LiveClock } from '@/components/dashboard/live-clock';
+import { Panel } from '@/components/dashboard/panel';
+import { KpiTile } from '@/components/dashboard/kpi-tile';
+import { PowerFlowDiagram } from '@/components/dashboard/power-flow-diagram';
+import { NewsTicker } from '@/components/dashboard/news-ticker';
 import { CorridorSVG } from '@/components/visuals/corridor-svg';
-import { ScenarioComparison } from '@/components/visuals/scenario-comparison';
 import { RevenueStack } from '@/components/visuals/revenue-stack';
-import { synergyTotal, synergyValue } from '@/lib/data/synergy';
-import { emissionReduction, esgScores, unSdgs } from '@/lib/data/esg';
 import { project } from '@/lib/data/project';
+import { dashboardKPIs } from '@/lib/data/digital-twin';
 
-export default function HomePage() {
+export const metadata: Metadata = {
+  title: '指挥大屏 · 政府监管视图',
+  description:
+    'G110 零碳走廊数字孪生指挥大屏，面向政府监管与领导参观：实时装机、发电、并网、减排、收益、协同价值一屏总览。',
+};
+
+const TICKER_ITEMS = [
+  '国家发改委 · 关于推动交通运输与能源融合发展的指导意见 · 2024-12',
+  '河北省 · 张家口"零碳走廊"建设导则 · 2025-03',
+  'G110 项目公司 · 特许经营方案 V2 已批复 · 2025-06',
+  '可行性研究报告 V2.0 · 通过专家评审 · 2026-04-18',
+  '国开行 / 农发行 · 4.27 亿元绿色信贷意向 · 已签 MOU',
+  '京津冀绿电直供示范段 · 怀来 + 下花园 · 已纳入省级"十五五"规划',
+  '基准情景 · 项目 IRR 9.8% · 资本金 IRR 15.2% · 动态回收 6.1 年',
+  '25 年累计减排 CO₂ 710 万吨 · ESG AA 级（E92 / S88 / G90）',
+] as const;
+
+export default function CommandDashboardPage() {
   return (
-    <>
-      <HeroCorridor />
+    <div className="dashboard-shell relative isolate min-h-screen overflow-hidden bg-corridor-deep text-white">
+      {/* atmospheric backdrop */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-corridor-hero opacity-50" />
+        <div className="absolute inset-0 grid-bg opacity-30" />
+        <div className="absolute -top-44 left-1/2 h-[680px] w-[1400px] -translate-x-1/2 bg-solar-aurora opacity-40" />
+        <div className="absolute -bottom-48 left-1/4 h-[420px] w-[640px] rounded-full bg-wind-cyan/10 blur-3xl" />
+        <div className="absolute -bottom-48 right-1/4 h-[420px] w-[640px] rounded-full bg-storage-violet/10 blur-3xl" />
+      </div>
 
-      <EnergyImageMosaic />
+      {/* HEADER */}
+      <header className="relative z-10 border-b border-white/10 bg-corridor-deep/60 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1920px] items-center gap-6 px-6 py-3 lg:px-10">
+          {/* left: logo + chips */}
+          <div className="flex min-w-[260px] items-center gap-4">
+            <Logo size={44} />
+            <div className="hidden flex-col leading-tight md:flex">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-solar-gold">
+                Government Command Display
+              </span>
+              <span className="text-xs text-ink-300">指挥大屏 · 监管视图</span>
+            </div>
+          </div>
 
-      <Section
-        eyebrow="战略定位 · 五维"
-        title="国家级 · 京津冀 · 张家口 · 公路级 · 行业级"
-        description="本项目同时承担五个层级的战略使命：从国家'交能融合'示范到行业'路衍式'首创，每一层都对应明确的政策依据、数据指标与社会价值。"
-      >
-        <PositioningGrid />
-        <div className="mt-10 flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-[0.18em] text-ink-300">政策依据</span>
-          {project.policyAlignment.map((p) => (
-            <Badge key={p.title} tone={p.highlight ? 'gold' : 'muted'}>
-              {p.title} · {p.date}
-            </Badge>
-          ))}
-        </div>
-      </Section>
+          {/* center: title */}
+          <div className="flex flex-1 flex-col items-center text-center">
+            <p className="text-[11px] font-mono uppercase tracking-[0.32em] text-solar-gold/80">
+              G110 ZERO-CARBON CORRIDOR · COMMAND DASHBOARD
+            </p>
+            <h1 className="mt-1 font-display text-2xl font-medium leading-tight tracking-wide text-white md:text-3xl xl:text-4xl">
+              <span className="bg-gradient-to-r from-solar-glow via-solar-gold to-solar-amber bg-clip-text text-transparent">
+                G110 零碳走廊
+              </span>
+              <span className="mx-3 text-white/40">·</span>
+              <span className="text-white">指挥调度大屏</span>
+            </h1>
+            <p className="mt-1 text-[11px] font-mono uppercase tracking-[0.22em] text-ink-300">
+              60.777 km · 198 MW · 28.4 万吨 CO₂/年 · 特许经营 25 年
+            </p>
+          </div>
 
-      <Section
-        eyebrow="项目核心数字 · Single Source of Truth"
-        title="一组数字定义这条 60.777 公里走廊"
-        description="所有数字均带来源标注、可追溯至《可行性研究报告 V2.0》对应章节；对外披露口径采用基准情景。"
-      >
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-          <Stat
-            label="走廊长度"
-            value={<CountUp end={60.777} decimals={3} />}
-            unit="km"
-            detail={`路基 ${project.corridor.subgradeKm} km · 桥隧 ${project.corridor.bridgeTunnelKm} km`}
-            source="可研 §0.4.1"
-            accent="gold"
-          />
-          <Stat
-            label="总并网装机"
-            value={<CountUp end={198} />}
-            unit="MW"
-            detail="光伏 80 + 风电 100 + 储能 18"
-            source="可研 §0.2"
-            accent="cyan"
-          />
-          <Stat
-            label="动态总投资"
-            value={<CountUp end={7.11} decimals={2} />}
-            unit="亿元"
-            detail="3.59 元/瓦 · 静态 6.77 亿"
-            source="可研 §0.4.3 / §8.3"
-            accent="gold"
-          />
-          <Stat
-            label="项目税后 IRR"
-            value={<CountUp end={9.8} decimals={1} suffix="%" />}
-            detail="基准情景 · 行业前 30%"
-            source="可研 §9.4.2"
-            accent="green"
-          />
-          <Stat
-            label="资本金 IRR"
-            value={<CountUp end={15.2} decimals={1} suffix="%" />}
-            detail="基准 · 25% 资本金 · 75% 债务"
-            source="可研 §9.4.2"
-            accent="green"
-          />
-          <Stat
-            label="动态回收期"
-            value={<CountUp end={6.1} decimals={1} />}
-            unit="年"
-            detail="基准情景 · 资本金 4.7 年"
-            source="可研 §9.4.2"
-            accent="violet"
-          />
-          <Stat
-            label="综合 LCOE"
-            value={<CountUp end={0.21} decimals={2} />}
-            unit="元/kWh"
-            detail="国际对标 0.31 / 国内 0.27"
-            source="可研 §9.4.2 / §9.8"
-            accent="cyan"
-          />
-          <Stat
-            label="25 年累计 NPV"
-            value={<CountUp end={5.20} decimals={2} />}
-            unit="亿元 @8%"
-            detail="净利累计 13.0 亿"
-            source="可研 §9.4.2"
-            accent="gold"
-          />
-          <Stat
-            label="年发电量"
-            value={<CountUp end={4.05} decimals={2} />}
-            unit="亿千瓦时"
-            detail="光伏 1.25 + 风电 2.80"
-            source="可研 §0.4.2"
-            accent="cyan"
-          />
-          <Stat
-            label="年减排 CO₂"
-            value={<CountUp end={28.4} decimals={1} />}
-            unit="万吨"
-            detail="25 年累计 710 万吨"
-            source="可研 §0.4.4 / §10.5"
-            accent="green"
-          />
-          <Stat
-            label="计划并网"
-            value="2028"
-            unit="-09"
-            detail="特许经营 25 年至 2053-09"
-            source="可研 §0.2 / §1.3"
-            accent="violet"
-          />
-          <Stat
-            label="ESG 评级"
-            value={esgScores.rating}
-            detail="对标 IFC / UN PRI / GRI G4"
-            source="可研 §0.4.4"
-            accent="silver"
-          />
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="走廊全景 · K0 → K60.777"
-        title="6 段微地形 · 7 类节点"
-        description="按地形地貌、桥隧比例、生态敏感性，走廊划分为 6 段；其上分布 5 测风塔、3 辐照站、2 升压站、5 充换电站、200 智慧灯杆与 12 子工程。"
-      >
-        <div className="surface-raised p-5 sm:p-7">
-          <CorridorSVG height={260} />
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="工程方案 · 6 大子系统 · 12 子工程"
-        title="路 · 光 · 风 · 储 · 充 · 网 · 算"
-        description="整个电站不是 6 个独立项目的拼装，而是依附 G110 公路本体、依附路衍设施屋顶、依附飞地小型场地的'路衍式系统'。每一个子系统都和 G110 主体工程发生物理或运营协同。"
-      >
-        <SubsystemGrid />
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild variant="outline" size="md">
-            <Link href="/scheme/">
-              查看 12 子工程总览
-              <ArrowRight className="size-4" />
+          {/* right: clock + portal */}
+          <div className="flex min-w-[260px] items-center justify-end gap-5">
+            <div className="hidden flex-col items-end gap-0.5 md:flex">
+              <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-charge-green">
+                <span className="size-1.5 animate-pulse-soft rounded-full bg-charge-green" />
+                系统在线 · 数据实时
+              </span>
+              <LiveClock />
+            </div>
+            <Link
+              href="/overview/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-solar-gold/40 bg-solar-gold/10 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-solar-gold transition-colors hover:bg-solar-gold/20"
+            >
+              进入完整门户
+              <ArrowRight className="size-3.5" />
             </Link>
-          </Button>
-          <Button asChild variant="ghost" size="md">
-            <Link href="/digital-twin/">数字孪生平台 →</Link>
-          </Button>
+          </div>
         </div>
-      </Section>
+      </header>
 
-      <Section
-        id="finance"
-        eyebrow="投资与财务 · 三档情景"
-        title="基准对外 · 激进内部 · 极限决策"
-        description="完全独立测算，不引用 G110 特许经营财务模型。基准情景作为对外披露口径；激进/极限情景仅作业主内部参考与决策清单，不构成对外承诺。"
-      >
-        <ScenarioComparison />
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild variant="primary" size="md">
-            <Link href="/economics/">
-              完整财务方案 + 0.8 年专章
-              <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-          <Button asChild variant="secondary" size="md">
-            <Link href="/investors/#downloads">
-              <Download className="size-4" />
-              基准情景执行摘要
-            </Link>
-          </Button>
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="数字孪生 · 多元收益"
-        title="5 层收益结构 · 25 年穿越商业周期"
-        description="第 1 层电力售电是基础盘，第 2-5 层分别为充电、碳资产、辅助服务、5G/广告/数据增值收入，构筑抗政策与抗市场波动的复合收益基座。"
-      >
-        <div className="surface-raised p-5 sm:p-7">
-          <RevenueStack height={320} />
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="G110 协同 · 联合品牌"
-        title={`与 G110 主体工程 25 年协同价值 ${synergyTotal.rangeLow} - ${synergyTotal.rangeHigh} 亿元`}
-        description="电站不是 G110 的'附庸'，而是与 G110 共同打造'零碳走廊'国家级品牌的双主体共建项目。协同价值通过 7 项可量化路径 25 年累计实现。"
-      >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {synergyValue.map((v) => (
-            <div key={v.item} className="surface flex flex-col gap-2 p-5">
-              <div className="flex items-center justify-between">
-                <h3 className="font-display text-base text-white">{v.item}</h3>
-                <span
-                  className="rounded-full px-2.5 py-0.5 text-xs font-mono"
-                  style={{ background: `${v.color}1F`, color: v.color }}
-                >
-                  {v.valueRange}
-                </span>
+      {/* BODY */}
+      <div className="relative z-10 mx-auto max-w-[1920px] px-4 py-4 lg:px-6 lg:py-5">
+        <div className="grid grid-cols-1 gap-3 xl:grid-cols-12 xl:auto-rows-min">
+          {/* LEFT COLUMN — Core KPIs + Capacity */}
+          <div className="flex flex-col gap-3 xl:col-span-3">
+            <Panel title="项目核心数字" eyebrow="Single Source of Truth" accent="gold">
+              <div className="grid grid-cols-2 gap-2 p-3">
+                <KpiTile
+                  label="总装机"
+                  value={198}
+                  unit="MW"
+                  detail="光伏 80 + 风电 100 + 储能 18"
+                  accent="cyan"
+                />
+                <KpiTile
+                  label="动态投资"
+                  value={7.11}
+                  decimals={2}
+                  unit="亿元"
+                  detail="3.59 元/瓦"
+                  accent="gold"
+                />
+                <KpiTile
+                  label="项目 IRR"
+                  value={9.8}
+                  decimals={1}
+                  unit="%"
+                  detail="基准情景 · 行业前 30%"
+                  accent="green"
+                />
+                <KpiTile
+                  label="资本金 IRR"
+                  value={15.2}
+                  decimals={1}
+                  unit="%"
+                  detail="25% 资本金 · 75% 债务"
+                  accent="green"
+                />
+                <KpiTile
+                  label="动态回收"
+                  value={6.1}
+                  decimals={1}
+                  unit="年"
+                  detail="资本金回收 4.7 年"
+                  accent="violet"
+                />
+                <KpiTile
+                  label="LCOE"
+                  value={0.21}
+                  decimals={2}
+                  unit="元/kWh"
+                  detail="国际对标 0.31"
+                  accent="cyan"
+                />
               </div>
-              <p className="text-sm leading-6 text-ink-200">{v.detail}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8">
-          <Button asChild variant="outline" size="md">
-            <Link href="/synergy/">
-              13 项合作协议 + 协同价值详解
-              <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-        </div>
-      </Section>
+            </Panel>
 
-      <Section
-        eyebrow="环境与社会 · ESG"
-        title="25 年累计减排 CO₂ 710 万吨"
-        description="对标 IFC、UN PRI、GRI G4、UN SDG，全面披露环境、社会、治理三维度成效。"
-      >
-        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <Stat
-              label="年减排 CO₂"
-              value={<CountUp end={emissionReduction.annual.co2 / 10_000} decimals={1} />}
-              unit="万吨"
-              accent="green"
-              source="可研 §10.5"
-            />
-            <Stat
-              label="25 年累计 CO₂"
-              value={<CountUp end={emissionReduction.lifecycle25y.co2 / 10_000} decimals={0} />}
-              unit="万吨"
-              accent="green"
-              source="可研 §10.5"
-            />
-            <Stat
-              label="年节约标煤"
-              value={<CountUp end={emissionReduction.annual.coal / 10_000} decimals={1} />}
-              unit="万吨"
-              accent="cyan"
-              source="可研 §10.5"
-            />
-            <Stat
-              label="年节约用水"
-              value={<CountUp end={emissionReduction.annual.water / 10_000} decimals={0} />}
-              unit="万吨"
-              accent="cyan"
-              source="可研 §10.5"
-            />
-            <Stat
-              label="等效造林"
-              value={<CountUp end={emissionReduction.lifecycle25y.forestEquivalent} />}
-              unit="公顷"
-              accent="green"
-              source="25 年累计"
-            />
-            <Stat
-              label="ESG 评级"
-              value={esgScores.rating}
-              detail="E92 · S88 · G90"
+            <Panel title="装机容量构成" eyebrow="Installed Capacity" accent="cyan">
+              <div className="flex flex-col gap-2 p-3">
+                <CapacityBar
+                  label="路衍式光伏"
+                  value={project.capacity.solarMWp}
+                  unit="MWp"
+                  share={(project.capacity.solarMWp / project.capacity.totalGridConnectedMW) * 100}
+                  color="#F5C342"
+                />
+                <CapacityBar
+                  label="双轴混合风电"
+                  value={project.capacity.windMW}
+                  unit="MW"
+                  share={(project.capacity.windMW / project.capacity.totalGridConnectedMW) * 100}
+                  color="#4FB3CC"
+                />
+                <CapacityBar
+                  label="构网型储能"
+                  value={`${project.capacity.storagePowerMW} / ${project.capacity.storageEnergyMWh}`}
+                  unit="MW · MWh"
+                  share={(project.capacity.storagePowerMW / project.capacity.totalGridConnectedMW) * 100}
+                  color="#8E5BD8"
+                />
+                <CapacityBar
+                  label="充换电"
+                  value={project.capacity.chargingPowerMW}
+                  unit={`MW · ${project.capacity.chargingStations} 站`}
+                  share={(project.capacity.chargingPowerMW / project.capacity.totalGridConnectedMW) * 100}
+                  color="#28C172"
+                />
+                <CapacityBar
+                  label="智慧灯杆"
+                  value={project.capacity.smartLamps}
+                  unit={`套 · ${project.capacity.smartLampSpacingM} m`}
+                  share={2}
+                  color="#B5BFC8"
+                />
+              </div>
+            </Panel>
+          </div>
+
+          {/* CENTER — Corridor + Power flow */}
+          <div className="flex flex-col gap-3 xl:col-span-6">
+            <Panel
+              title="60.777 公里走廊全景 · K0 → K60.777"
+              eyebrow="Corridor Topology"
               accent="gold"
-              source="内部初评 + 三方对标"
-            />
-          </div>
-          <div className="surface-raised flex flex-col gap-4 p-5">
-            <h3 className="font-display text-lg text-white">UN SDG 对应</h3>
-            <ul className="space-y-2.5 text-sm">
-              {unSdgs.map((s) => (
-                <li key={s.id} className="flex items-start gap-3">
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-charge-green/15 font-mono text-xs text-charge-green">
-                    {s.id}
-                  </span>
-                  <span>
-                    <span className="text-white">{s.name}</span>
-                    <span className="ml-2 text-ink-300">{s.tag}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
+            >
+              <div className="px-4 pb-3 pt-3">
+                <CorridorSVG height={220} />
+              </div>
+            </Panel>
 
-      <Section paddingY="tight">
-        <div className="surface-raised relative overflow-hidden p-8 sm:p-12">
-          <div className="absolute inset-0 bg-corridor-hero opacity-40" aria-hidden />
-          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-            <div>
-              <p className="eyebrow">投资者关系 · Investor Relations</p>
-              <h2 className="mt-3 font-display text-display-md font-medium text-white">
-                银行、产业资本、地方引导基金欢迎接洽
-              </h2>
-              <p className="mt-3 max-w-2xl text-ink-200">
-                总投资 7.11 亿元，资本金 1.78 亿元，债务 4.27 亿元（国开行 / 农发行 / 兴业绿色信贷
-                / 绿色债券一期）。基准情景项目 IRR 9.8%、资本金 IRR 15.2%、动态回收 6.1 年、最低
-                偿债备付率 1.42。可提供完整财务模型、技术规格书、协议清单与 ESG 报告。
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Button asChild variant="primary" size="lg">
-                <Link href="/investors/">
-                  投资者关系
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/contact/">联系项目部</Link>
-              </Button>
-            </div>
+            <Panel title="实时电力潮流" eyebrow="Live Power Flow" accent="cyan">
+              <div className="flex flex-col gap-3 px-4 pb-4 pt-3 lg:flex-row lg:items-stretch">
+                <div className="flex-1">
+                  <PowerFlowDiagram height={240} />
+                </div>
+                <div className="grid grid-cols-2 gap-2 lg:w-72 lg:grid-cols-1">
+                  <KpiTile
+                    label="当前发电出力"
+                    value={146.2}
+                    decimals={1}
+                    unit="MW"
+                    detail="负荷率 73.8% · 实时刷新"
+                    accent="gold"
+                    jitter={0.025}
+                    tickMs={2500}
+                  />
+                  <KpiTile
+                    label="电网上网/自用"
+                    value="60% / 40%"
+                    detail="智能优化 · 5 路径动态"
+                    accent="cyan"
+                  />
+                  <KpiTile
+                    label="储能 SOC"
+                    value={dashboardKPIs.find((k) => k.kpi === '储能 SOC')?.baseline as number}
+                    unit="%"
+                    detail="一/二次调频备用"
+                    accent="violet"
+                    jitter={0.04}
+                    tickMs={3000}
+                  />
+                  <KpiTile
+                    label="在线设备数"
+                    value={dashboardKPIs.find((k) => k.kpi === '在线设备数')?.baseline as number}
+                    unit="台"
+                    detail="10,000+ 测点接入"
+                    accent="silver"
+                    jitter={0.005}
+                    tickMs={5000}
+                  />
+                </div>
+              </div>
+            </Panel>
+
+            <Panel title="实时调度看板" eyebrow="Real-time KPIs · 8 项" accent="green">
+              <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4">
+                {dashboardKPIs.slice(0, 8).map((k, i) => (
+                  <RealtimeTile key={k.kpi} kpi={k} index={i} />
+                ))}
+              </div>
+            </Panel>
+          </div>
+
+          {/* RIGHT — Revenue + Emissions + Status */}
+          <div className="flex flex-col gap-3 xl:col-span-3">
+            <Panel
+              title="5 层收益结构 · 基准 1.77 亿/年"
+              eyebrow="Revenue Layers"
+              accent="violet"
+            >
+              <div className="px-2 pb-2 pt-1">
+                <RevenueStack height={260} />
+              </div>
+            </Panel>
+
+            <Panel title="环境社会效益" eyebrow="ESG · Annual" accent="green">
+              <div className="grid grid-cols-2 gap-2 p-3">
+                <KpiTile
+                  label="年发电量"
+                  value={4.05}
+                  decimals={2}
+                  unit="亿 kWh"
+                  detail="光伏 1.25 + 风电 2.80"
+                  accent="cyan"
+                />
+                <KpiTile
+                  label="年减排 CO₂"
+                  value={28.4}
+                  decimals={1}
+                  unit="万吨"
+                  detail="25 年累计 710 万吨"
+                  accent="green"
+                />
+                <KpiTile
+                  label="年节约标煤"
+                  value={11.2}
+                  decimals={1}
+                  unit="万吨"
+                  accent="cyan"
+                />
+                <KpiTile
+                  label="ESG 评级"
+                  value="AA"
+                  detail="E92 · S88 · G90"
+                  accent="gold"
+                />
+              </div>
+            </Panel>
+
+            <Panel title="项目里程节点" eyebrow="Schedule & Milestones" accent="gold">
+              <div className="flex flex-col gap-2 p-3 text-sm">
+                <ScheduleRow icon={<Gauge className="size-3.5" />} label="可研版本" value={project.parties.feasibilityVersion} accent="#F5C342" />
+                <ScheduleRow icon={<Cloud className="size-3.5" />} label="开工" value={project.schedule.constructionStart} accent="#4FB3CC" />
+                <ScheduleRow icon={<ShieldCheck className="size-3.5" />} label="并网投运" value={project.schedule.commercialOperation} accent="#28C172" />
+                <ScheduleRow icon={<Leaf className="size-3.5" />} label="特许经营至" value={project.schedule.concessionEnd.replace('-30', '')} accent="#8E5BD8" />
+              </div>
+            </Panel>
           </div>
         </div>
-      </Section>
-    </>
+
+        {/* TICKER */}
+        <div className="mt-3 flex items-center gap-4 rounded-xl border border-white/10 bg-corridor-night/60 px-4 py-2.5 backdrop-blur-sm">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-solar-gold/15 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-solar-gold">
+            <span className="size-1.5 animate-pulse-soft rounded-full bg-solar-gold" />
+            政策 · 进度 · 关键披露
+          </span>
+          <NewsTicker items={TICKER_ITEMS} className="flex-1" />
+        </div>
+
+        {/* FOOTER STRIP */}
+        <div className="mt-3 flex flex-col items-center justify-between gap-2 border-t border-white/5 pt-3 text-[11px] font-mono uppercase tracking-[0.18em] text-ink-400 md:flex-row">
+          <span>
+            {project.brandShort} · {project.code} · {project.parties.region}
+          </span>
+          <span className="text-ink-300">
+            数据来源：可行性研究报告 {project.parties.feasibilityVersion} · 对外披露口径采用基准情景
+          </span>
+          <span>© 2026 G110 Zero-Carbon Corridor</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CapacityBar({
+  label,
+  value,
+  unit,
+  share,
+  color,
+}: {
+  label: string;
+  value: number | string;
+  unit: string;
+  share: number;
+  color: string;
+}) {
+  const width = Math.max(6, Math.min(100, share));
+  return (
+    <div className="space-y-1">
+      <div className="flex items-baseline justify-between text-[11px]">
+        <span className="text-ink-200">{label}</span>
+        <span className="font-mono tabular-nums text-white">
+          <span className="text-base font-display" style={{ color }}>
+            {value}
+          </span>
+          <span className="ml-1 text-[10px] text-ink-400">{unit}</span>
+        </span>
+      </div>
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+        <div
+          className="h-full rounded-full transition-all"
+          style={{
+            width: `${width}%`,
+            background: `linear-gradient(90deg, ${color}99, ${color})`,
+            boxShadow: `0 0 12px ${color}66`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function ScheduleRow({
+  icon,
+  label,
+  value,
+  accent,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  accent: string;
+}) {
+  return (
+    <div className="flex items-center justify-between rounded-md border border-white/5 bg-corridor-deep/40 px-3 py-2">
+      <span className="inline-flex items-center gap-2 text-xs text-ink-200">
+        <span style={{ color: accent }}>{icon}</span>
+        {label}
+      </span>
+      <span className="font-mono text-xs tabular-nums text-white" style={{ textShadow: `0 0 10px ${accent}40` }}>
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function RealtimeTile({
+  kpi,
+  index,
+}: {
+  kpi: { kpi: string; unit: string; baseline: number | string };
+  index: number;
+}) {
+  const accents: Array<'gold' | 'cyan' | 'green' | 'violet' | 'silver'> = [
+    'gold',
+    'green',
+    'cyan',
+    'silver',
+    'gold',
+    'cyan',
+    'green',
+    'violet',
+  ];
+  const isNumber = typeof kpi.baseline === 'number';
+  return (
+    <KpiTile
+      label={kpi.kpi}
+      value={kpi.baseline as number | string}
+      unit={kpi.unit === '—' ? undefined : kpi.unit}
+      decimals={isNumber && (kpi.baseline as number) < 100 ? 1 : 0}
+      accent={accents[index % accents.length]}
+      jitter={isNumber ? 0.01 : undefined}
+      tickMs={3500 + (index % 3) * 800}
+    />
   );
 }

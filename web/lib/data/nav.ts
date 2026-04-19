@@ -11,6 +11,11 @@ export interface NavItem {
 
 export const navigation: readonly NavItem[] = [
   {
+    label: '项目门户',
+    href: '/overview/',
+    description: '战略定位 · 核心数字 · 子系统 · 财务',
+  },
+  {
     label: '关于项目',
     href: '/about/',
     description: '战略定位 · 核心数字 · 走廊全景',
@@ -79,6 +84,8 @@ export const footerNav = {
   project: {
     title: '项目',
     items: [
+      { label: '指挥大屏', href: '/' },
+      { label: '项目门户', href: '/overview/' },
       { label: '项目概况', href: '/about/' },
       { label: '走廊地图', href: '/corridor/' },
       { label: '项目里程碑', href: '/timeline/' },

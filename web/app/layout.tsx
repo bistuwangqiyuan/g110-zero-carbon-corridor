@@ -3,6 +3,8 @@ import { Inter, Noto_Sans_SC, Noto_Serif_SC, JetBrains_Mono } from 'next/font/go
 import { TopBar } from '@/components/layout/topbar';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { ChromeOnlyOffDashboard } from '@/components/layout/chrome-only-off-dashboard';
+import { PasswordGate } from '@/components/auth/password-gate';
 import { project } from '@/lib/data/project';
 import { cn } from '@/lib/utils';
 import './globals.css';
@@ -94,12 +96,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           跳到主内容
         </a>
-        <TopBar />
-        <Header />
-        <main id="main" className="relative">
-          {children}
-        </main>
-        <Footer />
+        <PasswordGate>
+          <ChromeOnlyOffDashboard>
+            <TopBar />
+            <Header />
+          </ChromeOnlyOffDashboard>
+          <main id="main" className="relative">
+            {children}
+          </main>
+          <ChromeOnlyOffDashboard>
+            <Footer />
+          </ChromeOnlyOffDashboard>
+        </PasswordGate>
       </body>
     </html>
   );
