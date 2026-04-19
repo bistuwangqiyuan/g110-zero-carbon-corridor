@@ -8,6 +8,6 @@
   <rect x="510" y="110" width="70" height="60" rx="4" fill="#8E5BD8" fill-opacity="0.35" stroke="#8E5BD8" stroke-opacity="0.6"/>
   <path d="M120 200h560" stroke="#F5C342" stroke-opacity="0.2" stroke-dasharray="8 6"/>
   <circle cx="400" cy="248" r="6" fill="#28C172" opacity="0.8"/>
-  <text x="330" y="255" fill="#A0B2C6" font-family="ui-monospace, monospace" font-size="12">Grid-forming ï¿½ PCS ï¿½ BMS</text>
-  <text x="40" y="300" fill="#506478" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.2em">18 MW / 36 MWh ï¿½ Gï¿½ï¿½ï¿½ ï¿½ :</text>
+  <text x="320" y="255" fill="#A0B2C6" font-family="ui-monospace, monospace" font-size="12">GRID-FORMING - PCS - BMS</text>
+  <text x="40" y="300" fill="#506478" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.2em">STORAGE · 18 MW / 36 MWh @ SUBSTATION</text>
 </svg>

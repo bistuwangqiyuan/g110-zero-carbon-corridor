@@ -27,5 +27,5 @@
       <stop offset="100%" stop-color="#F5C342" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <text x="40" y="280" fill="#506478" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.2em">BIPV / ï¿½a / ï¿½MKv ï¿½ :</text>
+  <text x="40" y="280" fill="#506478" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.2em">SOLAR · BIPV / SLOPE / ROADSIDE ROOF</text>
 </svg>
