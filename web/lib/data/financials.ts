@@ -94,20 +94,36 @@ export const scenarios: readonly ScenarioFinancials[] = [
   },
 ] as const;
 
-/** 投资构成 · @source §8.3.9 */
+/**
+ * 投资构成（子系统口径） · @source §8.3.9
+ *
+ * 口径说明（与可研脚注一致）：
+ * - 子系统汇总（含其他费用 + 预备费 + 建设期利息）= 76,496 万元（本表合计）；
+ * - 项目动态投资定稿 = 71,099 万元（≈7.11 亿元，下游章节统一口径）。
+ * - 差额来源：8.2.1 静态投资总表中"逆变器、电缆"等已分摊到光伏子系统下，
+ *   8.3.9 子系统口径下重复体现，可研已在脚注中说明并以 71,099 万元 为最终对外口径。
+ *
+ * 本表 share 字段按 76,496 万元 的子系统口径计算（所有 share 之和≈100%），
+ * 用于饼图、表格的"构成比例"展示；总投资金额仍以 71,099 万元 为准（见 unitInvestmentMetrics）。
+ */
 export const investmentBreakdown = [
-  { id: 'pv', label: '光伏', amountWan: 20_213, share: 29.1, color: '#F5C342' },
-  { id: 'wind', label: '风电', amountWan: 23_575, share: 34.0, color: '#4FB3CC' },
-  { id: 'storage', label: '储能', amountWan: 6_680, share: 9.6, color: '#8E5BD8' },
+  { id: 'pv', label: '光伏', amountWan: 20_213, share: 26.4, color: '#F5C342' },
+  { id: 'wind', label: '风电', amountWan: 23_575, share: 30.8, color: '#4FB3CC' },
+  { id: 'storage', label: '储能', amountWan: 6_680, share: 8.7, color: '#8E5BD8' },
   { id: 'charging', label: '充换电', amountWan: 450, share: 0.6, color: '#28C172' },
-  { id: 'lamp', label: '智慧灯杆', amountWan: 960, share: 1.4, color: '#A6CFDB' },
-  { id: 'grid', label: '升压并网', amountWan: 7_835, share: 11.3, color: '#7A8896' },
-  { id: 'twin', label: '数字孪生', amountWan: 4_500, share: 6.5, color: '#E89A2C' },
-  { id: 'other', label: '其他与共建', amountWan: 400, share: 0.6, color: '#506478' },
-  { id: 'mgmt', label: '其他费用（管理/监理/设计/法律/用地/造林/培训）', amountWan: 6_170, share: 8.9, color: '#3B4C5E' },
-  { id: 'reserve', label: '基本预备费 5%', amountWan: 3_184, share: 4.6, color: '#2A3947' },
-  { id: 'interest', label: '建设期利息', amountWan: 2_529, share: 3.6, color: '#1B2832' },
+  { id: 'lamp', label: '智慧灯杆', amountWan: 960, share: 1.3, color: '#A6CFDB' },
+  { id: 'grid', label: '升压并网', amountWan: 7_835, share: 10.2, color: '#7A8896' },
+  { id: 'twin', label: '数字孪生', amountWan: 4_500, share: 5.9, color: '#E89A2C' },
+  { id: 'other', label: '其他与共建', amountWan: 400, share: 0.5, color: '#506478' },
+  { id: 'mgmt', label: '其他费用（管理/监理/设计/法律/用地/造林/培训）', amountWan: 6_170, share: 8.1, color: '#3B4C5E' },
+  { id: 'reserve', label: '基本预备费 5%', amountWan: 3_184, share: 4.2, color: '#2A3947' },
+  { id: 'interest', label: '建设期利息', amountWan: 2_529, share: 3.3, color: '#1B2832' },
 ] as const;
+
+/** 子系统口径合计（万元），用于在 UI 中明确披露口径差异 · @source §8.3.9 脚注 */
+export const investmentBreakdownTotalWan = 76_496;
+/** 项目动态总投资（万元），下游章节统一口径 · @source §8.2 / §0.2 */
+export const projectDynamicInvestmentWan = 71_099;
 
 /** 资金筹措 · @source §8.4 */
 export const financing = [

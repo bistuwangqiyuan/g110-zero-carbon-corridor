@@ -82,12 +82,12 @@ export default function InvestorsPage() {
           ))}
         </div>
         <div className="mt-6">
-          <Link href="/economics/">
-            <Button variant="primary" size="md">
+          <Button asChild variant="primary" size="md">
+            <Link href="/economics/">
               完整三档情景 + 0.8 年专章
               <ArrowRight className="size-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </Section>
 
@@ -151,12 +151,12 @@ export default function InvestorsPage() {
               </div>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link href="/contact/">
-                <Button variant="primary" size="lg">联系项目部</Button>
-              </Link>
-              <Link href="/economics/">
-                <Button variant="outline" size="lg">完整财务方案</Button>
-              </Link>
+              <Button asChild variant="primary" size="lg">
+                <Link href="/contact/">联系项目部</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/economics/">完整财务方案</Link>
+              </Button>
             </div>
           </div>
         </div>

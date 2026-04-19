@@ -2,6 +2,20 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
+/**
+ * Minimal server-safe Slot implementation (no refs, no @radix-ui/react-slot dep).
+ * When asChild is true, merges Button's className/props onto the single child element.
+ * Refs are intentionally not forwarded to keep this component server-component compatible.
+ */
+function Slot({ children, className, ...rest }: React.HTMLAttributes<HTMLElement>) {
+  if (!React.isValidElement(children)) return null;
+  const child = children as React.ReactElement<{ className?: string }>;
+  return React.cloneElement(child, {
+    ...rest,
+    className: cn(className, child.props.className),
+  } as React.Attributes & Record<string, unknown>);
+}
+
 const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
   {
@@ -36,11 +50,19 @@ export interface ButtonProps
   asChild?: boolean;
 }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, ...props }, ref) => (
-    <button ref={ref} className={cn(buttonVariants({ variant, size, className }))} {...props} />
-  ),
-);
+export function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: ButtonProps) {
+  const classes = cn(buttonVariants({ variant, size, className }));
+  if (asChild) {
+    return <Slot className={classes} {...(props as React.HTMLAttributes<HTMLElement>)} />;
+  }
+  return <button className={classes} {...props} />;
+}
 Button.displayName = 'Button';
 
 export { buttonVariants };

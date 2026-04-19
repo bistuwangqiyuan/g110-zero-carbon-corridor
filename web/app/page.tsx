@@ -158,17 +158,15 @@ export default function HomePage() {
       >
         <SubsystemGrid />
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/scheme/">
-            <Button variant="outline" size="md">
+          <Button asChild variant="outline" size="md">
+            <Link href="/scheme/">
               查看 12 子工程总览
               <ArrowRight className="size-4" />
-            </Button>
-          </Link>
-          <Link href="/digital-twin/">
-            <Button variant="ghost" size="md">
-              数字孪生平台 →
-            </Button>
-          </Link>
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" size="md">
+            <Link href="/digital-twin/">数字孪生平台 →</Link>
+          </Button>
         </div>
       </Section>
 
@@ -180,18 +178,18 @@ export default function HomePage() {
       >
         <ScenarioComparison />
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/economics/">
-            <Button variant="primary" size="md">
+          <Button asChild variant="primary" size="md">
+            <Link href="/economics/">
               完整财务方案 + 0.8 年专章
               <ArrowRight className="size-4" />
-            </Button>
-          </Link>
-          <Link href="/investors/#downloads">
-            <Button variant="secondary" size="md">
+            </Link>
+          </Button>
+          <Button asChild variant="secondary" size="md">
+            <Link href="/investors/#downloads">
               <Download className="size-4" />
               基准情景执行摘要
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </Section>
 
@@ -227,12 +225,12 @@ export default function HomePage() {
           ))}
         </div>
         <div className="mt-8">
-          <Link href="/synergy/">
-            <Button variant="outline" size="md">
+          <Button asChild variant="outline" size="md">
+            <Link href="/synergy/">
               13 项合作协议 + 协同价值详解
               <ArrowRight className="size-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </Section>
 
@@ -321,17 +319,15 @@ export default function HomePage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link href="/investors/">
-                <Button variant="primary" size="lg">
+              <Button asChild variant="primary" size="lg">
+                <Link href="/investors/">
                   投资者关系
                   <ArrowRight className="size-4" />
-                </Button>
-              </Link>
-              <Link href="/contact/">
-                <Button variant="outline" size="lg">
-                  联系项目部
-                </Button>
-              </Link>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/contact/">联系项目部</Link>
+              </Button>
             </div>
           </div>
         </div>

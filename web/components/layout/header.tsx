@@ -40,12 +40,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/investors/" className="hidden lg:inline-flex">
-            <Button size="sm" variant="primary">
+          <Button asChild size="sm" variant="primary" className="hidden lg:inline-flex">
+            <Link href="/investors/">
               投资者关系
               <ArrowRight className="size-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -153,12 +153,12 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           </ul>
         </nav>
         <div className="border-t border-white/10 p-4">
-          <Link href="/investors/" onClick={onClose}>
-            <Button variant="primary" size="md" className="w-full">
+          <Button asChild variant="primary" size="md" className="w-full">
+            <Link href="/investors/" onClick={onClose}>
               投资者关系 / 下载中心
               <ArrowRight className="size-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </div>
     </div>

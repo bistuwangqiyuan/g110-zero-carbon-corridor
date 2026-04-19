@@ -153,22 +153,22 @@ export default function SubsystemPage({ params }: { params: { slug: string } }) 
       <Section paddingY="tight">
         <div className="flex flex-wrap items-center justify-between gap-4">
           {prev ? (
-            <Link href={`/scheme/${prev.slug}/`}>
-              <Button variant="ghost" size="md">
+            <Button asChild variant="ghost" size="md">
+              <Link href={`/scheme/${prev.slug}/`}>
                 <ArrowLeft className="size-4" />
                 {prev.title}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           ) : (
             <span />
           )}
           {next ? (
-            <Link href={`/scheme/${next.slug}/`}>
-              <Button variant="outline" size="md">
+            <Button asChild variant="outline" size="md">
+              <Link href={`/scheme/${next.slug}/`}>
                 {next.title}
                 <ArrowRight className="size-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           ) : null}
         </div>
       </Section>

@@ -208,17 +208,15 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/scheme/">
-                <Button variant="primary" size="md">
+              <Button asChild variant="primary" size="md">
+                <Link href="/scheme/">
                   工程方案 · 6 大子系统
                   <ArrowRight className="size-4" />
-                </Button>
-              </Link>
-              <Link href="/timeline/">
-                <Button variant="outline" size="md">
-                  项目里程碑 →
-                </Button>
-              </Link>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="md">
+                <Link href="/timeline/">项目里程碑 →</Link>
+              </Button>
             </div>
           </div>
         </div>

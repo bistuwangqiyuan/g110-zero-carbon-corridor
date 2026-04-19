@@ -150,11 +150,11 @@ export default function ContactPage() {
           <Stat label="财务边界" value="独立" detail="不并表 · 独立融资" accent="green" />
         </div>
         <div className="mt-8">
-          <a href="mailto:legal@g110-corridor.cn">
-            <Button variant="outline" size="md">
+          <Button asChild variant="outline" size="md">
+            <a href="mailto:legal@g110-corridor.cn">
               <Mail className="size-4" /> 法律事务：legal@g110-corridor.cn
-            </Button>
-          </a>
+            </a>
+          </Button>
         </div>
         <p className="data-source mt-6">
           网站内容基于《张家口怀来 G110-62 公里风光电站可行性研究报告 V2.0 · 2026-04-18》编制；任何对外承诺以正式协议为准。

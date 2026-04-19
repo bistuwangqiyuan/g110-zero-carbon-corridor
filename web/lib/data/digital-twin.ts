@@ -84,7 +84,12 @@ export const modules = [
   },
 ] as const;
 
-/** 5 层收益结构 · @source §7.3 */
+/**
+ * 5 层收益结构（基准 17,678 万 · 不含 CCER） · @source §7.3.1—§7.3.6
+ *
+ * 校核：2,315 + 9,030 + 5,635 + 98 + 600 = 17,678 万 = 基准年综合收入；
+ * 极限工况（含 CCER 852 万 / 风资源上行）= 18,530 万。
+ */
 export interface RevenueLayer {
   layer: number;
   name: string;
@@ -95,11 +100,51 @@ export interface RevenueLayer {
 }
 
 export const revenueLayers: readonly RevenueLayer[] = [
-  { layer: 1, name: '电力售电（自用+长协+现货）', amountWan: 13_037, share: 73.7, color: '#F5C342', source: '电费销售' },
-  { layer: 2, name: '充电服务费', amountWan: 98, share: 0.6, color: '#28C172', source: '充电桩' },
-  { layer: 3, name: '碳资产 + 绿证', amountWan: 500, share: 2.8, color: '#21A865', source: 'CCER + 绿证' },
-  { layer: 4, name: '辅助服务（调频+AGC+AVC）', amountWan: 280, share: 1.6, color: '#8E5BD8', source: '电网辅助' },
-  { layer: 5, name: '增值服务（5G/广告/数据）', amountWan: 363, share: 2.1, color: '#4FB3CC', source: '5G 租赁/广告/数据' },
+  {
+    layer: 1,
+    name: 'L1 公路自发自用替代',
+    amountWan: 2_315,
+    share: 13.1,
+    color: '#F5C342',
+    source: 'G110 项目公司 · 0.735 元/kWh × 31,500 MWh',
+  },
+  {
+    layer: 2,
+    name: 'L2 现货市场上网 + 调频',
+    amountWan: 9_030,
+    share: 51.1,
+    color: '#4FB3CC',
+    source: '北京电力交易中心 · 0.350 元/kWh × 258,000 MWh',
+  },
+  {
+    layer: 3,
+    name: 'L3 绿电长协 + 绿证（不含 CCER）',
+    amountWan: 5_635,
+    share: 31.9,
+    color: '#21A865',
+    source: '怀来 + 下花园数据中心 + 国际买家 · 长协 4,178 + 绿证 1,943 − 重叠校正',
+  },
+  {
+    layer: 4,
+    name: 'L4 充换电服务费',
+    amountWan: 98,
+    share: 0.6,
+    color: '#28C172',
+    source: '5 站 × 1,956 MWh × 0.50 元/kWh',
+  },
+  {
+    layer: 5,
+    name: 'L5 智慧灯杆服务（5G/广告/V2G/数据）',
+    amountWan: 600,
+    share: 3.4,
+    color: '#8E5BD8',
+    source: '塔位 40 + C-V2X 80 + 广告 240 + V2G 24 + 数据 10 + 应急 30 + 节能 100 + 其他 76',
+  },
+] as const;
+
+/** 极限情景（含 CCER）追加：18,530 万；CCER 单列以便条件性披露 · @source §7.3.4 / §9.4.2 */
+export const revenueLayersExtremeAddOns = [
+  { layer: 3, name: 'CCER（极限工况）', amountWan: 852, share: 4.6, color: '#E89A2C', source: '28.4 万吨 × 30 元/吨' },
 ] as const;
 
 /** 数字孪生大屏 KPI 实时指标 · @source §7.4 */

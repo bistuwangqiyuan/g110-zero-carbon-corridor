@@ -101,6 +101,20 @@ export default function DigitalTwinPage() {
                 </tr>
               ))}
             </tbody>
+            <tfoot className="bg-white/[0.03] font-mono text-xs">
+              <tr>
+                <td className="p-3 text-solar-gold" colSpan={2}>基准合计 · 不含 CCER</td>
+                <td className="p-3 text-right text-solar-gold">17,678</td>
+                <td className="p-3 text-right text-solar-gold">100%</td>
+                <td className="p-3 text-ink-300">可研 §7.3.1 / §9.4.2</td>
+              </tr>
+              <tr>
+                <td className="p-3 text-charge-green" colSpan={2}>极限合计 · 含 CCER 852 万</td>
+                <td className="p-3 text-right text-charge-green">18,530</td>
+                <td className="p-3 text-right text-charge-green">+4.8%</td>
+                <td className="p-3 text-ink-300">28.4 万吨 × 30 元/吨</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </Section>

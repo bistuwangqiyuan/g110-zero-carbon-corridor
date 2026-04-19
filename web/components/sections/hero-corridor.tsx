@@ -74,18 +74,18 @@ export function HeroCorridor() {
           transition={{ duration: 0.8, delay: 0.25 }}
           className="mt-8 flex flex-wrap gap-3"
         >
-          <Link href="/economics/">
-            <Button variant="primary" size="lg">
+          <Button asChild variant="primary" size="lg">
+            <Link href="/economics/">
               查看 IRR 9.8% / 回收 6.1 年（基准）
               <ArrowRight className="size-4" />
-            </Button>
-          </Link>
-          <Link href="/investors/#downloads">
-            <Button variant="secondary" size="lg">
+            </Link>
+          </Button>
+          <Button asChild variant="secondary" size="lg">
+            <Link href="/investors/#downloads">
               <Download className="size-4" />
               下载执行摘要
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </motion.div>
 
         <motion.dl

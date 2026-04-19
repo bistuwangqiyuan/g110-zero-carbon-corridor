@@ -1,9 +1,12 @@
 'use client';
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
-import { investmentBreakdown } from '@/lib/data/financials';
+import {
+  investmentBreakdown,
+  investmentBreakdownTotalWan,
+} from '@/lib/data/financials';
 
-const total = investmentBreakdown.reduce((sum, item) => sum + item.amountWan, 0);
+const total = investmentBreakdownTotalWan;
 
 export function InvestmentDonut({ height = 360 }: { height?: number }) {
   return (

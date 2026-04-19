@@ -82,12 +82,23 @@ export default function EconomicsPage() {
               </tbody>
               <tfoot className="bg-white/[0.03] font-mono text-xs">
                 <tr>
-                  <td className="p-3 text-solar-gold">动态总投资</td>
+                  <td className="p-3 text-ink-200">子系统口径合计</td>
+                  <td className="p-3 text-right text-ink-200">76,496</td>
+                  <td className="p-3 text-right text-ink-200">100%</td>
+                </tr>
+                <tr>
+                  <td className="p-3 text-solar-gold">动态总投资（定稿口径）</td>
                   <td className="p-3 text-right text-solar-gold">71,099</td>
-                  <td className="p-3 text-right text-solar-gold">100%</td>
+                  <td className="p-3 text-right text-solar-gold">7.11 亿元</td>
                 </tr>
               </tfoot>
             </table>
+            <p className="data-source m-3 mt-2 text-[10.5px] leading-5 text-ink-300">
+              口径说明：8.3.9 子系统汇总 76,496 万元（含子系统设备 + 其他费用 + 预备费 + 利息）含
+              "逆变器、电缆"等在 8.2.1 总表与光伏子系统的重复体现；可研以
+              <span className="text-solar-gold"> 71,099 万元 </span>
+              为最终对外口径，下游章节、IRR/DSCR 测算、本站 KPI 卡均统一采用此值。
+            </p>
           </div>
         </div>
       </Section>
@@ -297,12 +308,12 @@ export default function EconomicsPage() {
           ))}
         </div>
         <div className="mt-8">
-          <Link href="/investors/#downloads">
-            <Button variant="primary" size="md">
+          <Button asChild variant="primary" size="md">
+            <Link href="/investors/#downloads">
               <Download className="size-4" />
               下载基准情景执行摘要 PDF
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </Section>
     </>
